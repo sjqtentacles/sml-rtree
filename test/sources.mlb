@@ -1,0 +1,13 @@
+(* Test executable basis: the rtree library plus the harness, helpers, and
+   per-feature suites. *)
+$(SML_LIB)/basis/basis.mlb
+
+../src/rtree.mlb
+
+harness.sml
+support.sml
+test_box.sml
+test_search.sml
+test_nearest.sml
+entry.sml
+main.sml
