@@ -1,5 +1,7 @@
 # sml-rtree
 
+[![CI](https://github.com/sjqtentacles/sml-rtree/actions/workflows/ci.yml/badge.svg)](https://github.com/sjqtentacles/sml-rtree/actions/workflows/ci.yml)
+
 An **R-tree** spatial index for axis-aligned 2-D rectangles (and points) in pure
 Standard ML — functional Guttman insertion with the **quadratic split**
 heuristic, **window/overlap**, **containment**, **point-stab**, and
