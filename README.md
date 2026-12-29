@@ -11,7 +11,7 @@ and **deterministic, byte-identical** under both [MLton](http://mlton.org/) and
 
 ## Status
 
-- 56 assertions, green on MLton and Poly/ML (byte-identical output).
+- 60 assertions, green on MLton and Poly/ML (byte-identical output).
 - Basis-library only; dependency-free (Layout A).
 - Every query is cross-checked against an O(n) brute-force scan over hundreds
   of deterministic query boxes and points.
@@ -105,10 +105,9 @@ val nearest     : real * real -> 'a rtree -> 'a entry option
 
 - **Boxes** require `xlo <= xhi` and `ylo <= yhi`; `box` enforces this and
   raises `Box` otherwise. `point (x, y)` is a degenerate box. `overlaps` and
-  `contains` treat boundaries inclusively. Inserted boxes must have finite
-  coordinates (`insert`, `fromList` and `bulkLoad` raise `Box`); a query window
-  may be infinite. A NaN coordinate raises `Box` everywhere, including in
-  `pointDist`, `atPoint` and `nearest`.
+  `contains` treat boundaries inclusively. Coordinates may be
+  infinite, in inserted boxes and in query windows. A NaN coordinate raises
+  `Box` everywhere, including in `pointDist`, `atPoint` and `nearest`.
 - **`id`** is each entry's insertion order (`fromList`/`bulkLoad` use the list
   position). `bulkLoad` is a convenience alias that inserts in list order, so
   ids still match positions. Query results pin to *exact* id sets.

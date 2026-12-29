@@ -22,8 +22,8 @@ sig
   type 'a entry = { id : int, box : box, value : 'a }
 
   exception Empty
-  (* malformed rectangle (lo > hi on some axis), a NaN coordinate in a box,
-     point or query, or an infinite coordinate in an inserted box *)
+  (* malformed rectangle (lo > hi on some axis), or a NaN coordinate in a box,
+     point or query. Infinite coordinates are allowed. *)
   exception Box of string
 
   (* ---- box algebra ---- *)
@@ -40,8 +40,7 @@ sig
 
   (* ---- construction ---- *)
   val empty    : 'a rtree
-  (* id = current size; coordinates must be finite (query boxes need not be) *)
-  val insert   : 'a rtree -> box * 'a -> 'a rtree
+  val insert   : 'a rtree -> box * 'a -> 'a rtree  (* id = current size *)
   val fromList : (box * 'a) list -> 'a rtree       (* insert in list order *)
   (* bulk load; here a convenience alias that inserts in list order, so the
      resulting ids still match input positions. *)

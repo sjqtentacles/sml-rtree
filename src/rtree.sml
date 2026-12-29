@@ -78,9 +78,9 @@ struct
       hypot (dx, dy)
     end
 
-  (* Order for heuristic scores. Areas of huge boxes overflow to infinity and
-     their enlargement is then inf - inf = NaN, on which Real.compare raises;
-     here NaN sorts last. *)
+  (* Order for heuristic scores. The area of a huge or infinite box can be
+     infinite or NaN, and an enlargement is then inf - inf = NaN, on which
+     Real.compare raises; here NaN sorts last. *)
   fun compareScore (a : real, b : real) =
     if a < b then LESS
     else if a > b then GREATER
@@ -289,8 +289,6 @@ struct
       val { xlo, ylo, xhi, yhi } = b
       val () = if xlo <= xhi andalso ylo <= yhi then ()
                else raise Box "insert: malformed box"
-      val () = if List.all Real.isFinite [xlo, ylo, xhi, yhi] then ()
-               else raise Box "insert: coordinates must be finite"
       val e = { id = #nextId tree, box = b, value = v }
       val root' =
         case insertEntry (#root tree, e) of
