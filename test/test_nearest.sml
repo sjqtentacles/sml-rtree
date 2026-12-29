@@ -34,6 +34,15 @@ struct
                  (0, idOf (R.nearest (~3.0, ~3.0) tree))
       val () = Harness.checkBool "empty tree nearest = NONE"
                  (true, not (isSome (R.nearest (0.0,0.0) R.empty)))
+      val nan = 0.0 / 0.0
+      val () = checkBoxExn "nearest rejects NaN" (fn () => R.nearest (nan,nan) tree)
+      val () = checkBoxExn "nearest rejects NaN on an empty tree"
+                 (fn () => R.nearest (0.0,nan) R.empty)
+      val () = checkBoxExn "atPoint rejects NaN" (fn () => R.atPoint (nan,0.0) tree)
+      fun two (a, b) =
+        idOf (R.nearest (0.0,0.0) (R.fromList [(R.point (a, 0.0), ()), (R.point (b, 0.0), ())]))
+      val () = Harness.checkInt "nearest at 1E200 is not a false tie" (1, two (3E200, 2E200))
+      val () = Harness.checkInt "nearest at 1E~200 is not a false tie" (1, two (3E~200, 2E~200))
 
       val () = Harness.section "nearest cross-check vs brute force (300 points)"
       val pts = queryPoints (300, 0w99887766)
