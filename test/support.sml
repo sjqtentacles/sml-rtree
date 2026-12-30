@@ -23,6 +23,15 @@ struct
   fun checkBox name (expected, actual) =
     Harness.check name (boxApprox (expected, actual))
 
+  (* checkRaises accepts any exception; this one must be Box itself *)
+  fun checkBoxExn name thunk =
+    Harness.checkBool name
+      (true, (ignore (thunk ()); false) handle R.Box _ => true | _ => false)
+
+  (* equal up to a relative error, for very large or very small magnitudes *)
+  fun checkRel name (expected, actual) =
+    Harness.check name (Real.abs (actual / expected - 1.0) <= 1E~12)
+
   (* index a box list as (id, box) pairs *)
   fun indexed boxes =
     List.rev
